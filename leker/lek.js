@@ -43,7 +43,7 @@ function visStilling() {
     <ol class="stilling"></ol>
     <button type="button" class="knapp">Neste lek</button>`;
   boks.querySelector("h2").textContent =
-    modus === "enkelt" ? "Resultat" : ferdig ? "Sluttstilling" : "Stillingen så langt";
+    modus === "enkelt" ? "Resultat" : ferdig ? "Resultat" : "Stilling";
   boks.querySelector("p").hidden = !ferdig;
   boks.querySelector("button").hidden = !spill.aktiv;
   boks.querySelector("button").addEventListener("click", gaTilNeste);
@@ -67,7 +67,7 @@ function visManglerLag() {
   document.getElementById("lek-innhold").innerHTML = `
     <section class="lekboks">
       <h2>Ingen lag ennå</h2>
-      <p>Start leken fra forsiden, så får dere skrive inn lagene først.</p>
+      <p>Start leken fra forsiden, så får dere skrevet inn lagene først.</p>
     </section>`;
 }
 
