@@ -9,6 +9,13 @@
      klar: false                        // sett til true når siden er laget
    }, */
 const LEKER = [
+  {
+    id: "utslagsrunde-musikk",
+    navn: "Utslagsrunde musikk",
+    beskrivelse: "Still dere på rekke og gjett sang eller artist etter tur. Den som ikke klarer det, er ute.",
+    side: "leker/utslagsrunde-musikk.html",
+    klar: true
+  },
 ];
 
 /* Et spill lagres i nettleseren slik, under "okt" eller "enkelt":

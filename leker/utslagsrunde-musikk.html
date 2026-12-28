@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utslagsrunde musikk – Spillkveld</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="lek.css">
+</head>
+<!-- data-lek må være lik id-en leken har i felles.js -->
+<body data-lek="utslagsrunde-musikk">
+
+  <main class="lekside">
+    <nav class="lekmeny">
+      <a class="lenke" href="../index.html">Til forsiden</a>
+      <!-- Vises bare i en økt -->
+      <button type="button" class="knapp" id="hopp-over" hidden>Hopp over leken</button>
+    </nav>
+
+    <h1>Utslagsrunde musikk</h1>
+
+    <div id="lek-innhold">
+      <section class="lekboks">
+        <h2>Slik spiller dere</h2>
+        <ol>
+          <li>Alle deltakerne stiller seg på en rekke.</li>
+          <li>Sett på en spilleliste fra Spotify i tilfeldig rekkefølge.</li>
+          <li>Førstemann i rekken gjetter sangen eller artisten. Det holder å klare én av dem.</li>
+          <li>Er svaret riktig, går turen videre til nestemann med en ny sang. Bruker man mer enn 20 sekunder, er man ute.</li>
+          <li>Fortsett til det bare er én igjen. Husk hvem som røk ut sist og nest sist.</li>
+        </ol>
+        <!-- Lenken legges inn øverst i utslagsrunde-musikk.js -->
+        <a class="lenke" id="spilleliste" target="_blank" rel="noopener" hidden>Forslag til spilleliste</a>
+      </section>
+
+      <section class="lekboks">
+        <h2>Poeng</h2>
+        <p>Velg laget til dem som kom på pallen. Samme lag kan ha flere plasser.</p>
+        <form id="poeng-skjema" novalidate>
+          <label for="plass-1">1. plass (3 poeng)</label>
+          <select id="plass-1" data-poeng="3"></select>
+          <label for="plass-2">2. plass (2 poeng)</label>
+          <select id="plass-2" data-poeng="2"></select>
+          <label for="plass-3">3. plass (1 poeng)</label>
+          <select id="plass-3" data-poeng="1"></select>
+          <p class="lekfeil" id="poeng-feil" role="alert"></p>
+          <button type="submit" class="knapp">Lagre poengene</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="../felles.js"></script>
+  <script src="lek.js"></script>
+  <script src="utslagsrunde-musikk.js"></script>
+</body>
+</html>

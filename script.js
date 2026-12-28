@@ -158,7 +158,8 @@ function visManglerSide(lek) {
 }
 
 function visPagaendeOkt() {
-  const okt = LEKER.length ? hentSpill("okt") : null;
+  const lagret = hentSpill("okt");
+  const okt = lagret && trekkLek(lagret.spilt) ? lagret : null;
   $("pagaende").hidden = !okt;
   $("start-okt").textContent = okt ? "Start en ny økt" : "Start en økt";
   if (okt) {
