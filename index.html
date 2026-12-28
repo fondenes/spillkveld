@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spillkveld</title>
+  <meta name="description" content="Tilfeldige leker, lag og poeng for en hel spillkveld.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topp">
+    <h1>Spillkveld</h1>
+    <p class="forklaring">
+      Skriv inn lagene, så trekkes en tilfeldig lek. Når dere har spilt den ferdig,
+      fører dere poengene og ser stillingen så langt. Deretter trekkes en ny lek dere
+      ikke har spilt ennå.
+    </p>
+    <div class="knapperad">
+      <button type="button" class="knapp" id="start-okt">Start en økt</button>
+      <a class="lenke" href="#leker">Se alle lekene</a>
+    </div>
+
+    <!-- Vises bare når en økt allerede er i gang -->
+    <div class="pagaende" id="pagaende" hidden>
+      <p><strong>Dere har en økt i gang.</strong> <span id="pagaende-info"></span></p>
+      <button type="button" class="knapp knapp-lys" id="fortsett-okt">Fortsett økten</button>
+    </div>
+  </header>
+
+  <main class="leker" id="leker">
+    <h2>Lekene</h2>
+    <!-- Lekene hentes fra listen i felles.js -->
+    <div class="lekliste" id="lekliste"></div>
+    <p id="ingen-leker" hidden>Ingen leker er lagt til ennå.</p>
+  </main>
+
+  <!-- Lagnavn, brukes både for økt og enkeltlek -->
+  <dialog id="dialog-lag" aria-labelledby="lag-tittel">
+    <button type="button" class="lukk" data-lukk aria-label="Lukk">×</button>
+    <form id="lag-skjema" novalidate>
+      <h2 id="lag-tittel">Hvem spiller?</h2>
+      <p id="lag-info"></p>
+      <ol class="lagliste" id="lagliste"></ol>
+      <button type="button" class="lenke" id="legg-til-lag">Legg til et lag</button>
+      <p class="feil" id="lag-feil" role="alert"></p>
+      <button type="submit" class="knapp" id="lag-send"></button>
+    </form>
+  </dialog>
+
+  <!-- Leken som er trukket -->
+  <dialog id="dialog-trekk" aria-labelledby="trekk-navn">
+    <button type="button" class="lukk" data-lukk aria-label="Lukk">×</button>
+    <p class="trekk-over">Dere skal spille</p>
+    <h2 id="trekk-navn"></h2>
+    <p id="trekk-beskrivelse"></p>
+    <button type="button" class="knapp" id="trekk-start">Start leken</button>
+    <p class="feil" id="trekk-feil" role="alert"></p>
+  </dialog>
+
+  <script src="felles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "Bowlby One";
+  src: url("fonts/bowlby-one.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --bunn: #d48308;      /* bakgrunn */
+  --boks: #8c5708;      /* bokser på bakgrunnen */
+  --lys: #f3f7f4;       /* lys tekst */
+  --rod: #841a00;      /* knapper og overskrift */
+  --rod-lys: #942b10;
+  --overskrift: "Bowlby One", Impact, sans-serif;
+  --brodtekst: "Familjen Grotesk", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bunn);
+  color: var(--lys);
+  font: 400 1.125rem/1.5 var(--brodtekst);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--overskrift);
+  font-weight: 400;
+  line-height: 1;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.topp, .leker {
+  width: min(46rem, 100% - 2.5rem);
+  margin: 0 auto;
+}
+
+
+/* ---------- Toppen ---------- */
+
+.topp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80svh;
+  padding: 3rem 0;
+}
+
+h1 { color: var(--rod); font-size: clamp(2.6rem, 13vw, 7.25rem); }
+
+.forklaring { margin: 1.75rem 0 2rem; font-size: 1.25rem; }
+
+.knapperad { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+
+.knapp {
+  padding: .8rem 1.5rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--rod);
+  color: var(--bunn);
+  font-weight: 700;
+}
+.knapp:hover { background: var(--rod-lys); }
+.knapp:focus-visible { outline-color: var(--lys); }
+#start-okt { padding: 1rem 2rem; font-size: 1.35rem; }
+
+.knapp-lys { background: var(--lys); }
+.knapp-lys:hover { background: var(--rod-lys); }
+
+.lenke {
+  padding: .5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+.lenke:hover { text-decoration-thickness: 4px; }
+
+.pagaende {
+  width: 100%;
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+  border-radius: .5rem;
+  background: var(--boks);
+}
+.pagaende p { margin: 0 0 .9rem; overflow-wrap: anywhere; }
+
+
+/* ---------- Lekene ---------- */
+
+.leker { min-height: 50svh; padding: 3rem 0 5rem; }
+.leker h2 { margin-bottom: 1.5rem; font-size: 2.25rem; }
+
+.lekliste { display: grid; gap: .75rem; }
+.lekliste details { padding: 0 1.25rem; border-radius: .5rem; background: var(--boks); }
+.lekliste details[open] { padding-bottom: 1.25rem; }
+.lekliste summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 -1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: .5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.lekliste summary::-webkit-details-marker { display: none; }
+.lekliste summary::after { content: "+"; color: var(--rod); }
+.lekliste details[open] summary::after { content: "−"; }
+.lekliste summary:hover { color: var(--rod); }
+.lekliste p { margin: 0 0 1.25rem; }
+
+
+/* ---------- Dialoger ---------- */
+
+dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 2.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--lys);
+  color: var(--bunn);
+}
+dialog::backdrop { background: rgb(5 20 16 / .75); }
+dialog .knapp { background: var(--bunn); color: var(--lys); }
+dialog .knapp:hover { background: var(--boks); }
+dialog .knapp:focus-visible { outline-color: var(--bunn); }
+dialog h2 { padding-right: 2.5rem; font-size: 2rem; overflow-wrap: break-word; }
+dialog p { margin: 1rem 0 1.5rem; }
+
+.lukk, .fjern {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: none;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.lukk { position: absolute; top: 1rem; right: 1rem; }
+.lukk:hover, .fjern:hover { background: #d9e5de; }
+
+.lagliste { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin: 0 0 .75rem; padding: 0; list-style: none; }
+.lagliste li { display: flex; gap: .5rem; }
+.lagliste input {
+  flex: 1;
+  min-width: 0;
+  padding: .7rem .9rem;
+  border: 2px solid var(--bunn);
+  border-radius: .5rem;
+  background: #fff;
+}
+.lagliste input::placeholder { color: #5c7069; }
+
+dialog .feil { margin: .75rem 0; color: #b0203f; font-weight: 700; }
+dialog .feil:empty { margin: .4rem 0; }
+
+.trekk-over { margin: 0 0 .5rem; font-weight: 700; }
+
+
+/* ---------- Små skjermer ---------- */
+
+@media (max-width: 760px) {
+  .forklaring { margin: 1.25rem 0 1.5rem; font-size: 1.125rem; }
+  dialog { padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
