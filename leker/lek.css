@@ -59,3 +59,5 @@
 }
 .stilling span { min-width: 0; overflow-wrap: anywhere; }
 .stilling strong { white-space: nowrap; }
+
+.avslutt { display: block; margin: 1.5rem 0 0 auto; }

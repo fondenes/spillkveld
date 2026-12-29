@@ -23,6 +23,23 @@ function hoppOver() {
   }
 }
 
+/* Knappen nederst på siden, både under en lek og på stillingen mellom lekene. */
+const avsluttKnapp = document.createElement("button");
+avsluttKnapp.type = "button";
+avsluttKnapp.className = "lenke avslutt";
+avsluttKnapp.textContent = "Avslutt økten";
+avsluttKnapp.hidden = modus !== "okt" || !spill || !spill.aktiv;
+avsluttKnapp.addEventListener("click", avsluttOkt);
+document.querySelector(".lekside").append(avsluttKnapp);
+
+function avsluttOkt() {
+  if (!confirm("Vil dere avslutte økten og se sluttresultatet?")) return;
+  spill.aktiv = null;
+  spill.ko = [];
+  lagreSpill(modus, spill);
+  visStilling();
+}
+
 /* Skriver for eksempel «Lek 1/3» øverst på siden. */
 function visTeller(nummer) {
   const teller = document.getElementById("lek-teller");
@@ -60,6 +77,7 @@ function visStilling() {
   });
 
   document.getElementById("hopp-over").hidden = true;
+  avsluttKnapp.hidden = !spill.aktiv;
   document.getElementById("lek-teller").classList.add("til-hoyre");
   visTeller(spill.spilt.length);
   document.getElementById("lek-innhold").replaceChildren(boks);
@@ -80,7 +98,7 @@ document.getElementById("hopp-over").addEventListener("click", hoppOver);
 document.addEventListener("DOMContentLoaded", () => {
   if (!spill) {
     visManglerLag();
-  } else if ([...spill.spilt, ...spill.hoppet].includes(lekId)) {
+  } else if (!spill.aktiv || [...spill.spilt, ...spill.hoppet].includes(lekId)) {
     visStilling();   // siden er lastet på nytt etter at leken ble ferdig
   } else {
     document.getElementById("hopp-over").hidden = modus !== "okt";
