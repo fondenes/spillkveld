@@ -4,6 +4,8 @@ const $ = (id) => document.getElementById(id);
 
 let modus = "okt";      // "okt" eller "enkelt"
 let valgtLek = null;    // leken som er valgt eller trukket
+let egenOkt = false;    // true når man velger lekene i økten selv
+let valgteLeker = [];   // id-ene til lekene i egen økt, i rekkefølge
 
 
 /* ---------- Oversikten over leker ---------- */
@@ -80,15 +82,19 @@ function nummererLag() {
   });
 }
 
-function sporOmLag(nyModus) {
+function sporOmLag(nyModus, egen = false) {
   modus = nyModus;
+  egenOkt = egen;
+  valgteLeker = [];
+  $("lekvalg").hidden = !egenOkt;
+  if (egenOkt) visLekvalg();
   $("lagliste").replaceChildren();
   $("lag-feil").textContent = "";
   leggTilLag();
   leggTilLag();
 
   const maks = muligeLeker().length;
-  $("antall-felt").hidden = modus !== "okt" || !maks;
+  $("antall-felt").hidden = modus !== "okt" || egenOkt || !maks;
   $("antall-leker").replaceChildren();
   for (let i = 1; i <= maks; i++) $("antall-leker").add(new Option(i, i));
   $("antall-leker").value = maks;   // alle er valgt fra start
@@ -97,7 +103,7 @@ function sporOmLag(nyModus) {
     $("lag-info").textContent = hentSpill("okt")
       ? "Når dere starter, erstattes økten som er i gang, og poengene i den slettes."
       : "Lagene er med gjennom hele økten.";
-    $("lag-send").textContent = "Trekk første lek";
+    $("lag-send").textContent = egenOkt ? "Start økten" : "Trekk første lek";
   } else {
     $("lag-info").textContent = `Dere spiller bare ${valgtLek.navn}.`;
     $("lag-send").textContent = "Start leken";
@@ -125,10 +131,21 @@ $("lag-skjema").addEventListener("submit", (e) => {
     return;
   }
 
+  if (egenOkt && !valgteLeker.length) {
+    $("lag-feil").textContent = "Velg minst én lek.";
+    return;
+  }
+
   const lag = navn.map((n) => ({ navn: n, poeng: 0 }));
-  const spill = modus === "okt"
-    ? nyOkt(lag, Number($("antall-leker").value))
-    : { lag, spilt: [], aktiv: valgtLek.id };
+  let spill;
+  if (egenOkt) {
+    const [aktiv, ...ko] = valgteLeker;
+    spill = { lag, spilt: [], hoppet: [], aktiv, ko, egen: true };
+  } else if (modus === "okt") {
+    spill = nyOkt(lag, Number($("antall-leker").value));
+  } else {
+    spill = { lag, spilt: [], aktiv: valgtLek.id };
+  }
   const lek = finnLek(spill.aktiv);
 
   if (!lek) {
@@ -151,6 +168,57 @@ $("lag-skjema").addEventListener("submit", (e) => {
   }
 });
 
+/* ---------- Velg leker selv ---------- */
+
+function visLekvalg() {
+  $("valgte-leker").replaceChildren(...valgteLeker.map((id, i) => {
+    const { navn } = finnLek(id);
+    const punkt = document.createElement("li");
+    const tekst = document.createElement("span");
+    tekst.textContent = `${i + 1}. ${navn}`;
+    punkt.append(
+      tekst,
+      lagValgknapp("↑", `Flytt ${navn} opp`, i === 0, () => flyttLek(i, -1)),
+      lagValgknapp("↓", `Flytt ${navn} ned`, i === valgteLeker.length - 1, () => flyttLek(i, 1)),
+      lagValgknapp("×", `Fjern ${navn}`, false, () => {
+        valgteLeker.splice(i, 1);
+        visLekvalg();
+        $("ledige-leker").querySelector("button").focus();
+      }),
+    );
+    return punkt;
+  }));
+
+  const ledige = muligeLeker().filter((lek) => !valgteLeker.includes(lek.id));
+  $("ledige-tekst").hidden = !ledige.length;
+  $("ledige-leker").replaceChildren(...ledige.map((lek) =>
+    lagValgknapp(`+ ${lek.navn}`, `Legg til ${lek.navn}`, false, () => {
+      valgteLeker.push(lek.id);
+      $("lag-feil").textContent = "";
+      visLekvalg();
+      ($("ledige-leker").querySelector("button") || $("lag-send")).focus();
+    })));
+}
+
+function lagValgknapp(tekst, forklaring, sperret, vedTrykk) {
+  const knapp = document.createElement("button");
+  knapp.type = "button";
+  knapp.textContent = tekst;
+  knapp.setAttribute("aria-label", forklaring);
+  knapp.disabled = sperret;
+  knapp.addEventListener("click", vedTrykk);
+  return knapp;
+}
+
+function flyttLek(fra, steg) {
+  const til = fra + steg;
+  [valgteLeker[fra], valgteLeker[til]] = [valgteLeker[til], valgteLeker[fra]];
+  visLekvalg();
+  // Behold markøren på leken som ble flyttet, også når den havner øverst eller nederst
+  const [opp, ned] = $("valgte-leker").children[til].querySelectorAll("button");
+  const samme = steg < 0 ? opp : ned;
+  (samme.disabled ? (steg < 0 ? ned : opp) : samme).focus();
+}
 
 /* ---------- Start og fortsett ---------- */
 
@@ -170,14 +238,14 @@ function visPagaendeOkt() {
   const lagret = hentSpill("okt");
   const okt = lagret && lagret.aktiv ? lagret : null;
   $("pagaende").hidden = !okt;
-  $("start-okt").textContent = okt ? "Start en ny økt" : "Start en økt";
   if (okt) {
     $("pagaende-info").textContent =
       `${okt.lag.map((lag) => lag.navn).join(", ")}. ${okt.spilt.length} av ${antallIOkt(okt)} leker spilt.`;
   }
 }
 
-$("start-okt").addEventListener("click", () => sporOmLag("okt"));
+$("start-okt").addEventListener("click", () => sporOmLag("okt", true));
+$("start-tilfeldig").addEventListener("click", () => sporOmLag("okt"));
 $("trekk-start").addEventListener("click", () => gaTilLek(valgtLek));
 $("fortsett-okt").addEventListener("click", () => {
   const okt = hentSpill("okt");

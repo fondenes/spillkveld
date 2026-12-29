@@ -30,15 +30,6 @@ const LEKER = [
   }
 ];
 
-/* Et spill lagres i nettleseren slik, under "okt" eller "enkelt":
-   {
-     lag:   [{ navn: "Rødt lag", poeng: 0 }, ...],
-     spilt: ["lek-1", ...],  // leker som er ferdigspilt
-     aktiv: "lek-2"          // leken som spilles nå
-   }
-   Lekesidene får vite hvilket av dem som gjelder fra adressen:
-   leker/lek-1.html?modus=okt  eller  leker/lek-1.html?modus=enkelt */
-
 function hentSpill(modus) {
   try {
     const spill = JSON.parse(localStorage.getItem("spillkveld-" + modus));
@@ -87,7 +78,7 @@ function nesteLek(spill) {
 /* Hopper over den aktive leken og fyller på køen med en ny, hvis det er flere. */
 function hoppOverAktiv(spill) {
   spill.hoppet.push(spill.aktiv);
-  const ny = trekkLek([...spill.spilt, ...spill.hoppet, ...spill.ko]);
+  const ny = !spill.egen && trekkLek([...spill.spilt, ...spill.hoppet, ...spill.ko]);
   if (ny) spill.ko.push(ny.id);
   nesteLek(spill);
 }

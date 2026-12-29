@@ -12,12 +12,12 @@
   <header class="topp">
     <h1>Spillkveld</h1>
     <p class="forklaring">
-      Skriv inn lagene, så trekkes en tilfeldig lek. Når dere har spilt den ferdig,
-      fører dere poengene og ser stillingen så langt. Deretter trekkes en ny lek dere
-      ikke har spilt ennå.
+      Start en økt for å velge lekene og rekkefølgen selv, eller en tilfeldig økt for å
+      la siden trekke dem. Etter hver lek fører dere poengene og ser stillingen så langt.
     </p>
     <div class="knapperad">
       <button type="button" class="knapp" id="start-okt">Start en økt</button>
+      <button type="button" class="knapp" id="start-tilfeldig">Start en tilfeldig økt</button>
       <a class="lenke" href="#leker">Se alle lekene</a>
     </div>
 
@@ -46,6 +46,13 @@
       <div class="antall" id="antall-felt">
         <label for="antall-leker">Antall leker</label>
         <select id="antall-leker"></select>
+      </div>
+      <!-- Vises bare i en økt der man velger lekene selv -->
+      <div class="lekvalg" id="lekvalg" hidden>
+        <h3>Leker i økten</h3>
+        <ol id="valgte-leker"></ol>
+        <p id="ledige-tekst">Trykk på lekene i den rekkefølgen dere vil spille dem.</p>
+        <div id="ledige-leker"></div>
       </div>
       <p class="feil" id="lag-feil" role="alert"></p>
       <button type="submit" class="knapp" id="lag-send"></button>
