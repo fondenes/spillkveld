@@ -1,11 +1,14 @@
 /* Kategoriduell */
 
 const TEMAER = {
-  "Fest": ["Ølmerker", "Typiske alkoholholdige drinker"],
+  "Fest": ["Ølmerker", "Alkoholholdige drinker", "Drikkeleker"],
   "Trening/Idrett": ["Treningsapparater på et treningssenter", "Idretter i sommer-OL", "Idretter i vinter-OL"],
-  "Fotball": ["Nåværende fotballag i Premier League", "Norske landslagsspillere fra VM-troppen 2026"],
+  "Fotball": ["Nåværende fotballag i Premier League", "Norske landslagsspillere fra VM-troppen 2026", "Nåværende fotballag i Eliteserien"],
   "Musikk": ["Musikksjangre", "Instrumenter", "Norske artister"],
-  "Geografi": ["Hovedstader i Europa", "Land i Sør-Amerika", "Stater i USA", "Fylker i Norge"],
+  "Geografi": ["Hovedstader i Europa", "Land i Sør-Amerika", "Stater i USA", "Norske fylker"],
+  "Mat": ["Frukt", "Ingredienser i taco", "Pizza-toppinger"],
+  "Film og TV": ["Filmer med Robert Pattinson", "Superhelter i Marvel-filmer", "Norske Realityserier"],
+  "Natur": ["Type fugler", "Ting man tar med seg på telttur", "Naturkatastrofer"]
 };
 
 const ANTALL_TEMAER = 4;     // temaer i hver duell
