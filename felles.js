@@ -21,7 +21,13 @@ const LEKER = [
     beskrivelse: "Hvert lag sender frem en spiller. Nevn noe innenfor kategorien etter tur. Den som står igjen til slutt, vinner.",
     side: "leker/kategoriduell.html",
     klar: true
-  },
+  },   {
+    id: "rygg-mot-rygg",
+    navn: "Rygg mot rygg",
+    beskrivelse: "To på samme lag sitter rygg mot rygg og svarer med skoene sine. Laget får poeng hver gang de svarer det samme.",
+    side: "leker/rygg-mot-rygg.html",
+    klar: true
+  }
 ];
 
 /* Et spill lagres i nettleseren slik, under "okt" eller "enkelt":

@@ -1,0 +1,21 @@
+/* Bare for Rygg mot rygg. Resten av stilen kommer fra ../style.css og lek.css. */
+
+.lekboks .runde-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+}
+#runde-lag, #klar-lag, #ferdig-tekst { min-width: 0; overflow-wrap: anywhere; }
+#runde-nummer { white-space: nowrap; }
+
+.lekboks .sporsmal {
+  min-height: 3.5em;   /* så knappene står i ro når spørsmålene er ulikt lange */
+  font-size: clamp(1.6rem, 6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  outline: none;
+}
+
+[data-angre] { margin-top: 1rem; }
