@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kategoriduell – Spillkveld</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="lek.css">
+  <link rel="stylesheet" href="kategoriduell.css">
+</head>
+<!-- data-lek må være lik id-en leken har i felles.js -->
+<body data-lek="kategoriduell">
+
+  <main class="lekside">
+    <nav class="lekmeny">
+      <a class="lenke" href="../index.html">Til forsiden</a>
+      <!-- Telleren og knappen vises bare i en økt -->
+      <span class="lekteller" id="lek-teller" hidden></span>
+      <button type="button" class="knapp" id="hopp-over" hidden>Hopp over</button>
+    </nav>
+
+    <h1>Kategoriduell</h1>
+
+    <div id="lek-innhold">
+      <section class="lekboks">
+        <h2>Slik spiller dere</h2>
+        <ol>
+          <li>Se på det første temaet. Hvert lag velger én spiller, eller to hvis alle lagene har minst fire deltakere.</li>
+          <li>Trykk på «Trekk kategori» når spillerne er valgt.</li>
+          <li>Spillerne nevner etter tur noe som passer i kategorien.</li>
+          <li>Man er ute hvis man sier noe feil, bruker for lang tid eller gjentar noe som er sagt.</li>
+          <li>Laget til den siste som står igjen, får 2 poeng.</li>
+          <li>Før opp hvilket lag som vant, og velg spillere til neste tema.</li>
+        </ol>
+      </section>
+
+      <form id="duell-skjema" novalidate>
+        <!-- Temaene trekkes i kategoriduell.js -->
+        <div id="temaer"></div>
+        <p class="lekfeil" id="duell-feil" role="alert"></p>
+        <button type="submit" class="knapp">Lagre poengene</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Malen for ett tema -->
+  <template id="tema-mal">
+    <section class="lekboks">
+      <h2></h2>
+      <button type="button" class="knapp">Trekk kategori</button>
+      <div class="trukket" hidden>
+        <p class="kategori" tabindex="-1"></p>
+        <label>Hvilket lag vant? (2 poeng)</label>
+        <select></select>
+      </div>
+    </section>
+  </template>
+
+  <script src="../felles.js"></script>
+  <script src="lek.js"></script>
+  <script src="kategoriduell.js"></script>
+</body>
+</html>

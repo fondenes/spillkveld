@@ -15,6 +15,12 @@ const LEKER = [
     beskrivelse: "Still dere på rekke og gjett sang eller artist etter tur. Den som ikke klarer det, er ute.",
     side: "leker/utslagsrunde-musikk.html",
     klar: true
+  }, {
+    id: "kategoriduell",
+    navn: "Kategoriduell",
+    beskrivelse: "Hvert lag sender frem en spiller. Nevn noe innenfor kategorien etter tur. Den som står igjen til slutt, vinner.",
+    side: "leker/kategoriduell.html",
+    klar: true
   },
 ];
 

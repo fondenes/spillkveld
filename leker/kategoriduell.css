@@ -1,0 +1,13 @@
+/* Bare for Kategoriduell. Resten av stilen kommer fra ../style.css og lek.css. */
+
+.lekboks .kategori {
+  font-size: clamp(1.6rem, 6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  outline: none;
+}
+.trukket select { margin-bottom: 0; }
+
+#duell-feil { margin: 1.25rem 0 0; font-weight: 700; }
+#duell-skjema > .knapp { margin-top: 1.25rem; }
