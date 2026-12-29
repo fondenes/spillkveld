@@ -29,7 +29,8 @@ const LEKER = [
 
 function hentSpill(modus) {
   try {
-    return JSON.parse(localStorage.getItem("spillkveld-" + modus));
+    const spill = JSON.parse(localStorage.getItem("spillkveld-" + modus));
+    return spill && { hoppet: [], ko: [], ...spill };
   } catch {
     return null;
   }
@@ -43,10 +44,43 @@ function finnLek(id) {
   return LEKER.find((lek) => lek.id === id);
 }
 
-/* Trekker en tilfeldig lek som ikke er spilt. Gir undefined når alle er spilt.
-   Så lenge ingen leker er klare, trekkes det blant alle, så forsiden kan prøves. */
-function trekkLek(spilt) {
+/* Lekene det kan trekkes blant. Så lenge ingen leker er klare, er det alle. */
+function muligeLeker() {
   const klare = LEKER.filter((lek) => lek.klar);
-  const mulige = (klare.length ? klare : LEKER).filter((lek) => !spilt.includes(lek.id));
+  return klare.length ? klare : LEKER;
+}
+
+/* Trekker en tilfeldig lek som ikke er i listen «brukt». */
+function trekkLek(brukt) {
+  const mulige = muligeLeker().filter((lek) => !brukt.includes(lek.id));
   return mulige[Math.floor(Math.random() * mulige.length)];
+}
+
+/* Lager en ny økt med så mange tilfeldige leker som er valgt. */
+function nyOkt(lag, antall) {
+  const ko = [];
+  for (let i = 0; i < antall; i++) {
+    const lek = trekkLek(ko);
+    if (lek) ko.push(lek.id);
+  }
+  return { lag, spilt: [], hoppet: [], aktiv: ko.shift() || null, ko };
+}
+
+/* Gjør neste lek i køen til den aktive. aktiv blir null når køen er tom. */
+function nesteLek(spill) {
+  spill.ko = spill.ko.filter(finnLek);
+  spill.aktiv = spill.ko.shift() || null;
+}
+
+/* Hopper over den aktive leken og fyller på køen med en ny, hvis det er flere. */
+function hoppOverAktiv(spill) {
+  spill.hoppet.push(spill.aktiv);
+  const ny = trekkLek([...spill.spilt, ...spill.hoppet, ...spill.ko]);
+  if (ny) spill.ko.push(ny.id);
+  nesteLek(spill);
+}
+
+/* Antall leker i økten. Leker som er hoppet over, telles ikke. */
+function antallIOkt(spill) {
+  return spill.spilt.length + (spill.aktiv ? 1 : 0) + spill.ko.length;
 }

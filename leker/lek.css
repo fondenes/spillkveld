@@ -7,13 +7,16 @@
 }
 
 .lekmeny {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: .75rem;
   min-height: 3.5rem;
 }
+.lekmeny .lenke { justify-self: start; }
+.lekmeny .knapp { grid-column: 3; justify-self: end; padding: .7rem .9rem; }
+.lekteller { grid-column: 2; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.lekteller.til-hoyre { grid-column: 3; justify-self: end; }
 
 .lekside h1 { margin: 2.5rem 0 2rem; font-size: clamp(2rem, 9vw, 4.5rem); }
 

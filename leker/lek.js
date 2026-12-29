@@ -7,12 +7,15 @@ const spill = hentSpill(modus);
 
 function fullforLek(poeng) {
   spill.lag.forEach((lag, i) => { lag.poeng += poeng[i]; });
-  avsluttLek();
+  spill.spilt.push(lekId);
+  nesteLek(spill);
+  lagreSpill(modus, spill);
   visStilling();
 }
 
 function hoppOver() {
-  avsluttLek();
+  hoppOverAktiv(spill);
+  lagreSpill(modus, spill);
   if (spill.aktiv) {
     gaTilNeste();
   } else {
@@ -20,13 +23,11 @@ function hoppOver() {
   }
 }
 
-/* Merker leken som spilt og trekker den neste med en gang,
-   så «Fortsett økten» på forsiden også havner på riktig lek. */
-function avsluttLek() {
-  spill.spilt.push(lekId);
-  const neste = modus === "okt" ? trekkLek(spill.spilt) : null;
-  spill.aktiv = neste ? neste.id : null;
-  lagreSpill(modus, spill);
+/* Skriver for eksempel «Lek 1/3» øverst på siden. */
+function visTeller(nummer) {
+  const teller = document.getElementById("lek-teller");
+  teller.textContent = `Lek ${nummer}/${antallIOkt(spill)}`;
+  teller.hidden = modus !== "okt" || !nummer;
 }
 
 function gaTilNeste() {
@@ -39,11 +40,11 @@ function visStilling() {
   boks.className = "lekboks";
   boks.innerHTML = `
     <h2 tabindex="-1"></h2>
-    <p>Alle lekene er spilt.</p>
+    <p>Økten er ferdig.</p>
     <ol class="stilling"></ol>
     <button type="button" class="knapp">Neste lek</button>`;
   boks.querySelector("h2").textContent =
-    modus === "enkelt" ? "Resultat" : ferdig ? "Resultat" : "Stilling";
+    modus === "enkelt" ? "Resultat" : ferdig ? "Sluttresultat" : "Stilling";
   boks.querySelector("p").hidden = !ferdig;
   boks.querySelector("button").hidden = !spill.aktiv;
   boks.querySelector("button").addEventListener("click", gaTilNeste);
@@ -59,6 +60,8 @@ function visStilling() {
   });
 
   document.getElementById("hopp-over").hidden = true;
+  document.getElementById("lek-teller").classList.add("til-hoyre");
+  visTeller(spill.spilt.length);
   document.getElementById("lek-innhold").replaceChildren(boks);
   boks.querySelector("h2").focus();
 }
@@ -77,10 +80,11 @@ document.getElementById("hopp-over").addEventListener("click", hoppOver);
 document.addEventListener("DOMContentLoaded", () => {
   if (!spill) {
     visManglerLag();
-  } else if (spill.spilt.includes(lekId)) {
+  } else if ([...spill.spilt, ...spill.hoppet].includes(lekId)) {
     visStilling();   // siden er lastet på nytt etter at leken ble ferdig
   } else {
     document.getElementById("hopp-over").hidden = modus !== "okt";
+    visTeller(spill.spilt.length + 1);
   }
 });
 

@@ -46,6 +46,8 @@ function visTrekk(lek) {
   $("trekk-navn").textContent = lek.navn;
   $("trekk-beskrivelse").textContent = lek.beskrivelse;
   $("trekk-feil").textContent = "";
+  $("trekk-start").hidden = false;
+  $("trekk-hopp").hidden = modus !== "okt";
   byttDialog("dialog-trekk");
   $("trekk-start").focus();
 }
@@ -85,6 +87,12 @@ function sporOmLag(nyModus) {
   leggTilLag();
   leggTilLag();
 
+  const maks = muligeLeker().length;
+  $("antall-felt").hidden = modus !== "okt" || !maks;
+  $("antall-leker").replaceChildren();
+  for (let i = 1; i <= maks; i++) $("antall-leker").add(new Option(i, i));
+  $("antall-leker").value = maks;   // alle er valgt fra start
+
   if (modus === "okt") {
     $("lag-info").textContent = hentSpill("okt")
       ? "Når dere starter, erstattes økten som er i gang, og poengene i den slettes."
@@ -117,17 +125,18 @@ $("lag-skjema").addEventListener("submit", (e) => {
     return;
   }
 
-  const lek = modus === "okt" ? trekkLek([]) : valgtLek;
+  const lag = navn.map((n) => ({ navn: n, poeng: 0 }));
+  const spill = modus === "okt"
+    ? nyOkt(lag, Number($("antall-leker").value))
+    : { lag, spilt: [], aktiv: valgtLek.id };
+  const lek = finnLek(spill.aktiv);
+
   if (!lek) {
     $("lag-feil").textContent = "Det er ingen leker å trekke ennå. Legg dem inn i felles.js først.";
     return;
   }
   try {
-    lagreSpill(modus, {
-      lag: navn.map((n) => ({ navn: n, poeng: 0 })),
-      spilt: [],
-      aktiv: lek.id
-    });
+    lagreSpill(modus, spill);
   } catch {
     $("lag-feil").textContent = "Nettleseren lar ikke siden lagre lagene. Prøv et vanlig vindu i stedet for et privat.";
     return;
@@ -159,12 +168,12 @@ function visManglerSide(lek) {
 
 function visPagaendeOkt() {
   const lagret = hentSpill("okt");
-  const okt = lagret && trekkLek(lagret.spilt) ? lagret : null;
+  const okt = lagret && lagret.aktiv ? lagret : null;
   $("pagaende").hidden = !okt;
   $("start-okt").textContent = okt ? "Start en ny økt" : "Start en økt";
   if (okt) {
     $("pagaende-info").textContent =
-      `${okt.lag.map((lag) => lag.navn).join(", ")}. ${okt.spilt.length} av ${LEKER.length} leker spilt.`;
+      `${okt.lag.map((lag) => lag.navn).join(", ")}. ${okt.spilt.length} av ${antallIOkt(okt)} leker spilt.`;
   }
 }
 
@@ -174,10 +183,28 @@ $("fortsett-okt").addEventListener("click", () => {
   const okt = hentSpill("okt");
   modus = "okt";
   // Er leken fjernet fra listen siden sist, trekkes en ny.
-  const lek = finnLek(okt.aktiv) || trekkLek(okt.spilt);
-  if (!lek) return sporOmLag("okt");
-  lagreSpill("okt", { ...okt, aktiv: lek.id });
-  visTrekk(lek);
+  if (!finnLek(okt.aktiv)) hoppOverAktiv(okt);
+  if (!okt.aktiv) return sporOmLag("okt");
+  lagreSpill("okt", okt);
+  visTrekk(finnLek(okt.aktiv));
+});
+
+$("trekk-hopp").addEventListener("click", () => {
+  const okt = hentSpill("okt");
+  hoppOverAktiv(okt);
+  lagreSpill("okt", okt);
+  visPagaendeOkt();
+
+  const sistSpilt = finnLek(okt.spilt.at(-1));
+  if (okt.aktiv) {
+    visTrekk(finnLek(okt.aktiv));
+  } else if (sistSpilt) {
+    gaTilLek(sistSpilt);   // økten er ferdig, så sluttstillingen vises
+  } else {
+    $("trekk-feil").textContent = "Det er ingen flere leker å trekke. Lukk vinduet og start en ny økt.";
+    $("trekk-start").hidden = true;
+    $("trekk-hopp").hidden = true;
+  }
 });
 
 // Kjører også når man går tilbake hit fra en lek

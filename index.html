@@ -43,6 +43,10 @@
       <p id="lag-info"></p>
       <ol class="lagliste" id="lagliste"></ol>
       <button type="button" class="lenke" id="legg-til-lag">Legg til et lag</button>
+      <div class="antall" id="antall-felt">
+        <label for="antall-leker">Antall leker</label>
+        <select id="antall-leker"></select>
+      </div>
       <p class="feil" id="lag-feil" role="alert"></p>
       <button type="submit" class="knapp" id="lag-send"></button>
     </form>
@@ -54,7 +58,10 @@
     <p class="trekk-over">Dere skal spille</p>
     <h2 id="trekk-navn"></h2>
     <p id="trekk-beskrivelse"></p>
-    <button type="button" class="knapp" id="trekk-start">Start leken</button>
+    <div class="knapperad">
+      <button type="button" class="knapp" id="trekk-start">Start leken</button>
+      <button type="button" class="lenke" id="trekk-hopp">Hopp over</button>
+    </div>
     <p class="feil" id="trekk-feil" role="alert"></p>
   </dialog>
 
